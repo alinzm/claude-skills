@@ -1,0 +1,111 @@
+% ── Resume variant template (self-contained) ──
+% Copy this to <workspace>/resume/variants/<angle>.tex and tailor for one positioning angle.
+% Name by angle (e.g. ai-pm.tex), NOT by company, so it can be reused across roles.
+% Fill every <<PLACEHOLDER>> from the candidate's profile.md.
+% Rule: every bullet follows the XYZ pattern — accomplished X (measured by Y) by doing Z.
+% Compile from this directory: tectonic <angle>.tex   (requires: brew install tectonic)
+
+\documentclass[11pt,a4paper]{article}
+
+% ── Geometry ──
+\usepackage[top=1.4cm, bottom=1.4cm, left=2.2cm, right=2.2cm]{geometry}
+
+% ── Fonts (XeTeX via tectonic). Swap to Latin Modern if these are missing. ──
+\usepackage{fontspec}
+\setmainfont{Palatino}        % fallback: \setmainfont{Latin Modern Roman}
+\setsansfont{Helvetica Neue}  % fallback: \setsansfont{Latin Modern Sans}
+\usepackage{microtype}
+
+% ── Colour ──
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{002147}   % header / section colour — change to taste
+\definecolor{darkgrey}{HTML}{555555}
+
+% ── Layout helpers ──
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{needspace}
+
+\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent}
+\pagestyle{empty}
+
+% ── Section style ──
+\titleformat{\section}
+  {\sffamily\large\bfseries\color{accent}}
+  {}{0em}{\MakeUppercase}[\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+% ── Role command: {Title}{Company}{Location}{Dates} ──
+\newcommand{\role}[4]{%
+  \vspace{3pt}%
+  {\textbf{\textsf{#1}} \hfill \textsf{\small #2}}\\[-2pt]
+  {\textit{#3} \hfill {\small\color{darkgrey}#4}}\par\vspace{1pt}%
+}
+
+\setlist[itemize]{leftmargin=1.2em, itemsep=1pt, parsep=0pt, topsep=2pt, label={\color{accent}\textbullet}}
+
+\begin{document}
+
+% ════════════════════════════════════════════════════════════
+%  HEADER
+% ════════════════════════════════════════════════════════════
+\begin{center}
+  {\fontsize{26}{30}\selectfont\sffamily\bfseries\color{accent} <<FULL NAME>>}\\[5pt]
+  {\large\sffamily <<HEADLINE TAILORED TO THIS ROLE>>}\\[5pt]
+  {\small
+    <<City, Country>>\enspace{\color{accent}|}\enspace
+    \href{mailto:<<email>>}{<<email>>}\enspace{\color{accent}|}\enspace
+    \href{https://<<linkedin>>}{<<linkedin>>}
+  }
+\end{center}
+
+\vspace{1pt}
+
+% ════════════════════════════════════════════════════════════
+%  PROFILE  (2-4 sentences; front-load this role's true keywords)
+% ════════════════════════════════════════════════════════════
+\section{Profile}
+
+<<2-4 sentence summary reframed for this posting. Bold the strongest metrics.>>
+
+% ════════════════════════════════════════════════════════════
+%  EXPERIENCE
+% ════════════════════════════════════════════════════════════
+\section{Experience}
+
+\role{<<Title>>}{\href{https://<<url>>}{<<Company>>}}{<<Location>>}{<<Start>> -- <<End>>}
+{\small\color{darkgrey}\textit{<<one-line company description>>}}
+\begin{itemize}
+  \item <<XYZ bullet, metric in \textbf{bold}>>
+  \item <<XYZ bullet>>
+  \item <<XYZ bullet>>
+\end{itemize}
+
+% << repeat \role + itemize blocks for each relevant role (most recent first) >>
+
+% ════════════════════════════════════════════════════════════
+%  SKILLS  (group rows; map to the posting's language)
+% ════════════════════════════════════════════════════════════
+\section{Core Competencies}
+
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+  \textsf{\textbf{<<Group 1>>}} & <<comma-separated skills>> \\[3pt]
+  \textsf{\textbf{<<Group 2>>}} & <<...>> \\[3pt]
+  \textsf{\textbf{<<Group 3>>}} & <<...>> \\[3pt]
+  \textsf{\textbf{<<Group 4>>}} & <<...>>
+\end{tabularx}
+
+% ════════════════════════════════════════════════════════════
+%  EDUCATION
+% ════════════════════════════════════════════════════════════
+\section{Education}
+
+\role{<<Degree>>}{}{<<Institution>>}{<<years>>}
+
+\vspace{2pt}
+\textsf{\textbf{Languages:}} \enspace <<Lang (level)>> \enspace\textbullet\enspace <<Lang>> \enspace\textbullet\enspace <<Lang>>
+
+\end{document}

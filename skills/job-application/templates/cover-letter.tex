@@ -1,0 +1,56 @@
+% ── Cover letter template ──
+% Copy to applications/YYYY-MM-DD_Company_Role/cover-letter.tex, fill the variables + body.
+% Compile: tectonic cover-letter.tex   (or ./build.sh applications/YYYY-MM-DD_Company_Role)
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=1.8cm, bottom=1.8cm, left=2.2cm, right=2.2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Palatino}        % fallback: Latin Modern Roman
+\setsansfont{Helvetica Neue}  % fallback: Latin Modern Sans
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{002147}
+\usepackage{hyperref}
+\usepackage{parskip}
+\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent}
+\pagestyle{empty}
+
+% ── Fill these ──
+\newcommand{\clheadline}{<<Full Name>>}
+\newcommand{\cldate}{<<Month Day, Year>>}
+\newcommand{\clcompany}{<<Company>>}
+\newcommand{\clrole}{<<Role title>>}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{20}{24}\selectfont\sffamily\bfseries\color{accent} \clheadline}\\[3pt]
+  {\small <<City, Country>> \enspace{\color{accent}|}\enspace
+   \href{mailto:<<email>>}{<<email>>} \enspace{\color{accent}|}\enspace
+   \href{https://<<linkedin>>}{<<linkedin>>}}
+\end{center}
+
+\vspace{8pt}
+{\small\color{darkgrey}\cldate}
+
+\vspace{6pt}
+\textbf{Re: \clrole{} at \clcompany}
+
+\vspace{8pt}
+
+% ── Body: open on the company's mission/framing, connect 2-3 strongest proof points,
+%    close on why THIS role specifically. Match the candidate's voice. ──
+
+Dear \clcompany{} team,
+
+<<Opening paragraph: hook on the company's mission or the specific problem in the posting.>>
+
+<<Middle: 2-3 concrete proof points from the profile that map to the role's must-haves. Use real metrics.>>
+
+<<Close: why this role specifically, and a confident, brief call to action.>>
+
+\vspace{6pt}
+Best regards,\\
+\clheadline
+
+\end{document}

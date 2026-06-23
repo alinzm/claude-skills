@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.pdf
+*.synctex.gz
+
+# Personal workspace data (never commit a real profile or applications)
+profile.md
+applications/
